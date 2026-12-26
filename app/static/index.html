@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Relay · Payment simulator</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/dashboard.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand"><b>⇄</b> Relay</div>
+        <span>Payment simulator</span><a href="/docs">API docs ↗</a
+        ><strong>Sandbox</strong>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>Payment overview</h1>
+          <p>Simulated USD transfers across three accounts</p>
+        </div>
+        <span id="health">Connecting…</span>
+      </div>
+      <div id="accounts"></div>
+      <div class="workspace">
+        <section class="composer">
+          <h2>New transfer</h2>
+          <form id="form">
+            <label>From account<select id="source"></select></label>
+            <label>To account<select id="destination"></select></label>
+            <label
+              >Amount in USD<input
+                id="amount"
+                value="125.00"
+                inputmode="decimal"
+                required
+                pattern="[0-9]+([.][0-9]{1,2})?"
+            /></label>
+            <button>Send payment →</button>
+            <button class="light" value="race">
+              Run 10 simultaneous requests
+            </button>
+            <small
+              >The race uses one key for all ten requests. Only one payment can
+              settle.</small
+            >
+          </form>
+          <div id="message" role="status"></div>
+          <button id="retry" class="link" hidden>Retry last request ↻</button>
+        </section>
+        <section class="activity">
+          <div class="numbers">
+            <div>Settled<b id="settled">–</b></div>
+            <div>Replays<b id="replays">–</b></div>
+            <div>Declined<b id="declined">–</b></div>
+            <div>Requests / min<b id="requests">–</b></div>
+          </div>
+          <div class="toolbar">
+            <h2>Audit trail</h2>
+            <select id="filter" aria-label="Event filter">
+              <option value="">All events</option>
+              <option>Settled</option>
+              <option>Replay</option>
+              <option>Declined</option>
+              <option>Conflict</option>
+            </select>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Route</th>
+                  <th>Amount</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody id="events"></tbody>
+            </table>
+          </div>
+          <p id="empty">No events yet. Send a payment to begin.</p>
+        </section>
+      </div>
+      <footer>
+        Latest 100 events · Select an event to inspect its ledger entries
+      </footer>
+    </main>
+    <dialog>
+      <button class="link" id="close">Close ×</button>
+      <h2>Transfer details</h2>
+      <div id="details"></div>
+    </dialog>
+  </body>
+</html>
